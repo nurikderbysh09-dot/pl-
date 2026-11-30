@@ -754,7 +754,7 @@ const finalDatabase = [
     name: 'Медицинская сестра/брат по массажу и реабилитации',
     sphere: 'medicine',
     cat: 'Среднее медицинское образование',
-    icon: 'fas fa-hands-holding-medical',
+    icon: 'fas fa-hand-holding-medical',
     time: '1 год 10 мес - 2 года 10 мес',
     budget: 60,
     price: 38000,
@@ -2195,6 +2195,174 @@ const finalDatabase = [
 ];
 
 
+/* ========== НОВЫЕ ПРОФЕССИИ (данные о вузах ещё не проверены) ==========
+   Когда проверите профессию: добавьте ей budget, price, time и locations,
+   перенесите в finalDatabase и удалите отсюда. */
+const draftProfessions = [
+  {"id": 200, "name": "Тестировщик программ (QA)", "sphere": "it", "about": "Ищет ошибки в приложениях и сайтах до того, как их увидят пользователи", "icon": "fas fa-laptop-code"},
+  {"id": 201, "name": "DevOps-инженер", "sphere": "it", "about": "Настраивает серверы и автоматизирует выпуск программ", "icon": "fas fa-laptop-code"},
+  {"id": 202, "name": "Системный аналитик", "sphere": "it", "about": "Превращает задачи заказчика в понятные требования для разработчиков", "icon": "fas fa-laptop-code"},
+  {"id": 203, "name": "Администратор баз данных", "sphere": "it", "about": "Хранит и защищает данные, следит за скоростью работы баз", "icon": "fas fa-laptop-code"},
+  {"id": 204, "name": "Менеджер IT-проектов", "sphere": "it", "about": "Планирует работу команды и следит за сроками", "icon": "fas fa-laptop-code"},
+  {"id": 205, "name": "Инженер по робототехнике и мехатронике", "sphere": "tech", "about": "Проектирует и настраивает роботов и автоматические устройства", "icon": "fas fa-gears"},
+  {"id": 206, "name": "Биомедицинский инженер", "sphere": "tech", "about": "Разрабатывает и обслуживает медицинскую технику", "icon": "fas fa-gears"},
+  {"id": 207, "name": "Инженер связи и телекоммуникаций", "sphere": "tech", "about": "Строит и обслуживает сети связи и интернета", "icon": "fas fa-gears"},
+  {"id": 208, "name": "Инженер-теплоэнергетик", "sphere": "tech", "about": "Работает с системами выработки и передачи тепла", "icon": "fas fa-gears"},
+  {"id": 209, "name": "Инженер-метролог по стандартизации и качеству", "sphere": "tech", "about": "Проверяет точность приборов и соответствие продукции стандартам", "icon": "fas fa-gears"},
+  {"id": 210, "name": "Инженер-геодезист", "sphere": "construction", "about": "Измеряет местность для строительства и составления карт", "icon": "fas fa-ruler-combined"},
+  {"id": 211, "name": "Инженер водоснабжения и канализации", "sphere": "construction", "about": "Проектирует системы подачи и отвода воды", "icon": "fas fa-ruler-combined"},
+  {"id": 212, "name": "Инженер теплоснабжения и вентиляции", "sphere": "construction", "about": "Проектирует отопление и вентиляцию зданий", "icon": "fas fa-ruler-combined"},
+  {"id": 213, "name": "Градостроитель", "sphere": "construction", "about": "Планирует развитие районов и городов", "icon": "fas fa-ruler-combined"},
+  {"id": 214, "name": "Инженер-сметчик", "sphere": "construction", "about": "Рассчитывает стоимость строительства", "icon": "fas fa-ruler-combined"},
+  {"id": 215, "name": "Пилот гражданской авиации", "sphere": "transport", "about": "Управляет самолётом; к здоровью предъявляются особые требования", "icon": "fas fa-plane-departure"},
+  {"id": 216, "name": "Авиадиспетчер", "sphere": "transport", "about": "Руководит движением самолётов; требуются внимательность и английский язык", "icon": "fas fa-plane-departure"},
+  {"id": 217, "name": "Авиационный инженер", "sphere": "transport", "about": "Обслуживает самолёты и проверяет их исправность", "icon": "fas fa-plane-departure"},
+  {"id": 218, "name": "Инженер автомобильного транспорта", "sphere": "transport", "about": "Организует эксплуатацию и ремонт автотранспорта", "icon": "fas fa-plane-departure"},
+  {"id": 219, "name": "Зоотехник", "sphere": "agriculture", "about": "Занимается разведением и кормлением сельскохозяйственных животных", "icon": "fas fa-seedling"},
+  {"id": 220, "name": "Агроинженер", "sphere": "agriculture", "about": "Работает с сельскохозяйственной техникой и оборудованием", "icon": "fas fa-seedling"},
+  {"id": 221, "name": "Специалист лесного хозяйства", "sphere": "agriculture", "about": "Охраняет и восстанавливает леса", "icon": "fas fa-seedling"},
+  {"id": 222, "name": "Землеустроитель", "sphere": "agriculture", "about": "Планирует использование земель и оформляет их границы", "icon": "fas fa-seedling"},
+  {"id": 223, "name": "Садовод и виноградарь", "sphere": "agriculture", "about": "Выращивает плодовые культуры и виноград", "icon": "fas fa-seedling"},
+  {"id": 224, "name": "Биолог", "sphere": "science", "about": "Изучает живые организмы в лаборатории и в природе", "icon": "fas fa-microscope"},
+  {"id": 225, "name": "Биотехнолог", "sphere": "science", "about": "Использует живые клетки и микроорганизмы для создания продуктов", "icon": "fas fa-microscope"},
+  {"id": 226, "name": "Математик", "sphere": "science", "about": "Решает задачи с помощью математических моделей", "icon": "fas fa-microscope"},
+  {"id": 227, "name": "Геолог", "sphere": "science", "about": "Изучает горные породы и ищет полезные ископаемые", "icon": "fas fa-microscope"},
+  {"id": 228, "name": "Метеоролог", "sphere": "science", "about": "Наблюдает за погодой и составляет прогнозы", "icon": "fas fa-microscope"},
+  {"id": 229, "name": "Географ и специалист по геоинформационным системам", "sphere": "science", "about": "Изучает территории и работает с цифровыми картами", "icon": "fas fa-microscope"},
+  {"id": 230, "name": "Социолог", "sphere": "humanities", "about": "Изучает общество с помощью опросов и исследований", "icon": "fas fa-book-open"},
+  {"id": 231, "name": "Историк", "sphere": "humanities", "about": "Исследует прошлое по документам и находкам", "icon": "fas fa-book-open"},
+  {"id": 232, "name": "Филолог кыргызского языка и литературы", "sphere": "humanities", "about": "Изучает язык и тексты, работает редактором или исследователем", "icon": "fas fa-book-open"},
+  {"id": 233, "name": "Специалист по международным отношениям", "sphere": "humanities", "about": "Изучает отношения между странами и международные организации", "icon": "fas fa-book-open"},
+  {"id": 234, "name": "Социальный работник", "sphere": "humanities", "about": "Помогает людям и семьям получить поддержку", "icon": "fas fa-book-open"},
+  {"id": 235, "name": "Библиотекарь и архивист", "sphere": "humanities", "about": "Сохраняет книги и документы, помогает находить информацию", "icon": "fas fa-book-open"},
+  {"id": 236, "name": "Учитель английского языка", "sphere": "pedagogy", "about": "Преподаёт английский язык в школе", "icon": "fas fa-chalkboard-user"},
+  {"id": 237, "name": "Учитель химии и биологии", "sphere": "pedagogy", "about": "Преподаёт естественные науки и проводит опыты", "icon": "fas fa-chalkboard-user"},
+  {"id": 238, "name": "Учитель кыргызского языка и литературы", "sphere": "pedagogy", "about": "Преподаёт родной язык и литературу", "icon": "fas fa-chalkboard-user"},
+  {"id": 239, "name": "Учитель географии", "sphere": "pedagogy", "about": "Преподаёт географию и проводит полевые занятия", "icon": "fas fa-chalkboard-user"},
+  {"id": 240, "name": "Логопед", "sphere": "pedagogy", "about": "Помогает детям и взрослым с нарушениями речи", "icon": "fas fa-chalkboard-user"},
+  {"id": 241, "name": "Музыкант и преподаватель музыки", "sphere": "art", "about": "Исполняет музыку или учит играть и петь", "icon": "fas fa-palette"},
+  {"id": 242, "name": "Актёр театра и кино", "sphere": "art", "about": "Играет роли на сцене и в фильмах", "icon": "fas fa-palette"},
+  {"id": 243, "name": "Режиссёр кино и телевидения", "sphere": "art", "about": "Придумывает постановку и руководит съёмкой", "icon": "fas fa-palette"},
+  {"id": 244, "name": "Хореограф", "sphere": "art", "about": "Ставит танцы и обучает танцоров", "icon": "fas fa-palette"},
+  {"id": 245, "name": "Художник и скульптор", "sphere": "art", "about": "Создаёт картины, скульптуры и оформление", "icon": "fas fa-palette"},
+  {"id": 246, "name": "Специалист по статистике и анализу данных в экономике", "sphere": "economy", "about": "Собирает цифры и объясняет, что они означают для бизнеса и государства", "icon": "fas fa-chart-line"},
+  {"id": 247, "name": "Специалист по страхованию", "sphere": "economy", "about": "Оценивает риски и сопровождает страховые договоры", "icon": "fas fa-chart-line"},
+  {"id": 248, "name": "Специалист по предпринимательству", "sphere": "economy", "about": "Учится запускать и развивать своё дело", "icon": "fas fa-chart-line"},
+  {"id": 249, "name": "Специалист по оценке имущества", "sphere": "economy", "about": "Определяет стоимость жилья, техники и бизнеса", "icon": "fas fa-chart-line"},
+  {"id": 300, "name": "Каменщик", "sphere": "construction", "about": "Возводит стены из кирпича и блоков", "icon": "fas fa-trowel-bricks", "type": "vocational_school"},
+  {"id": 301, "name": "Бетонщик-арматурщик", "sphere": "construction", "about": "Собирает каркасы и заливает бетонные конструкции", "icon": "fas fa-trowel-bricks", "type": "vocational_school"},
+  {"id": 302, "name": "Кровельщик", "sphere": "construction", "about": "Устраивает и ремонтирует крыши", "icon": "fas fa-hammer", "type": "vocational_school"},
+  {"id": 303, "name": "Монтажник окон, дверей и фасадов", "sphere": "construction", "about": "Устанавливает окна, двери и наружную отделку зданий", "icon": "fas fa-hammer", "type": "vocational_school"},
+  {"id": 304, "name": "Машинист крана", "sphere": "construction", "about": "Поднимает и перемещает грузы на стройке", "icon": "fas fa-gears", "type": "vocational_school"},
+  {"id": 305, "name": "Водитель грузового транспорта", "sphere": "transport", "about": "Перевозит грузы; нужны водительские права подходящей категории", "icon": "fas fa-truck-fast", "type": "vocational_school"},
+  {"id": 306, "name": "Водитель автобуса", "sphere": "transport", "about": "Перевозит пассажиров; нужны водительские права подходящей категории", "icon": "fas fa-truck-fast", "type": "vocational_school"},
+  {"id": 307, "name": "Бортпроводник", "sphere": "transport", "about": "Отвечает за безопасность и обслуживание пассажиров в самолёте", "icon": "fas fa-plane-departure", "type": "college"},
+  {"id": 308, "name": "Диспетчер перевозок и склада", "sphere": "transport", "about": "Планирует маршруты и следит за движением грузов", "icon": "fas fa-truck-fast", "type": "college"},
+  {"id": 309, "name": "Автоэлектрик", "sphere": "tech", "about": "Ищет и устраняет неисправности электрики автомобиля", "icon": "fas fa-screwdriver-wrench", "type": "vocational_school"},
+  {"id": 310, "name": "Слесарь по ремонту промышленного оборудования", "sphere": "tech", "about": "Обслуживает и ремонтирует станки и механизмы", "icon": "fas fa-screwdriver-wrench", "type": "vocational_school"},
+  {"id": 311, "name": "Оператор персонального компьютера", "sphere": "it", "about": "Набирает и оформляет документы, работает с таблицами", "icon": "fas fa-laptop-code", "type": "vocational_school"},
+  {"id": 312, "name": "Веб-дизайнер", "sphere": "it", "about": "Создаёт внешний вид сайтов", "icon": "fas fa-laptop-code", "type": "college"},
+  {"id": 313, "name": "Специалист по 1С", "sphere": "it", "about": "Настраивает программы учёта для организаций", "icon": "fas fa-laptop-code", "type": "college"},
+  {"id": 314, "name": "Техник технической поддержки", "sphere": "it", "about": "Помогает пользователям решать проблемы с компьютерами и программами", "icon": "fas fa-laptop-code", "type": "college"},
+  {"id": 315, "name": "Продавец-консультант", "sphere": "services", "about": "Помогает покупателям выбрать товар и оформляет продажу", "icon": "fas fa-concierge-bell", "type": "vocational_school"},
+  {"id": 316, "name": "Бариста и бармен", "sphere": "services", "about": "Готовит напитки и обслуживает гостей", "icon": "fas fa-concierge-bell", "type": "vocational_school"},
+  {"id": 317, "name": "Официант", "sphere": "services", "about": "Принимает заказы и обслуживает гостей", "icon": "fas fa-concierge-bell", "type": "vocational_school"},
+  {"id": 318, "name": "Администратор гостиницы", "sphere": "services", "about": "Встречает гостей и оформляет заселение", "icon": "fas fa-concierge-bell", "type": "college"},
+  {"id": 319, "name": "Мастер маникюра и педикюра", "sphere": "services", "about": "Ухаживает за ногтями и соблюдает правила гигиены", "icon": "fas fa-scissors", "type": "vocational_school"},
+  {"id": 320, "name": "Косметик-эстетист", "sphere": "services", "about": "Проводит косметические процедуры по уходу за кожей", "icon": "fas fa-scissors", "type": "vocational_school"},
+  {"id": 321, "name": "Гид-экскурсовод", "sphere": "services", "about": "Проводит экскурсии и рассказывает о местах", "icon": "fas fa-concierge-bell", "type": "college"},
+  {"id": 322, "name": "Организатор мероприятий", "sphere": "services", "about": "Планирует праздники, конференции и другие события", "icon": "fas fa-concierge-bell", "type": "college"},
+  {"id": 323, "name": "Пожарный-спасатель", "sphere": "services", "about": "Тушит пожары и помогает людям в чрезвычайных ситуациях", "icon": "fas fa-shield-halved", "type": "college"},
+  {"id": 324, "name": "Тракторист-машинист сельхозтехники", "sphere": "agriculture", "about": "Управляет техникой в поле и следит за её состоянием", "icon": "fas fa-seedling", "type": "vocational_school"},
+  {"id": 325, "name": "Ветеринарный фельдшер", "sphere": "agriculture", "about": "Помогает ветеринарному врачу ухаживать за животными", "icon": "fas fa-seedling", "type": "college"},
+  {"id": 326, "name": "Пчеловод", "sphere": "agriculture", "about": "Ухаживает за пчёлами и получает мёд", "icon": "fas fa-seedling", "type": "vocational_school"},
+  {"id": 327, "name": "Оператор пищевого производства", "sphere": "production", "about": "Управляет оборудованием для изготовления продуктов", "icon": "fas fa-gears", "type": "vocational_school"},
+  {"id": 328, "name": "Обувщик", "sphere": "production", "about": "Изготавливает и ремонтирует обувь", "icon": "fas fa-gears", "type": "vocational_school"},
+  {"id": 329, "name": "Ювелир", "sphere": "art", "about": "Изготавливает и ремонтирует украшения", "icon": "fas fa-palette", "type": "vocational_school"},
+  {"id": 330, "name": "Фотограф", "sphere": "art", "about": "Снимает людей и события, обрабатывает снимки", "icon": "fas fa-palette", "type": "college"},
+  {"id": 331, "name": "Экономист", "sphere": "economy", "about": "Анализирует расходы и доходы, помогает планировать", "icon": "fas fa-chart-line", "type": "vuz"},
+  {"id": 332, "name": "Менеджер по продажам", "sphere": "economy", "about": "Находит клиентов и ведёт сделки", "icon": "fas fa-chart-line", "type": "college"},
+  {"id": 333, "name": "Специалист по интернет-торговле и маркетплейсам", "sphere": "economy", "about": "Размещает товары в интернете и следит за заказами", "icon": "fas fa-chart-line", "type": "college"},
+  {"id": 334, "name": "Клинический психолог", "sphere": "medicine", "about": "Изучает психическое состояние людей и участвует в помощи пациентам", "icon": "fas fa-user-doctor", "type": "vuz"},
+  {"id": 335, "name": "Врач физической и реабилитационной медицины", "sphere": "medicine", "about": "Помогает пациентам восстановиться после болезней и травм", "icon": "fas fa-user-doctor", "type": "vuz"},
+  {"id": 336, "name": "Медицинский лабораторный техник", "sphere": "medicine", "about": "Готовит и выполняет лабораторные исследования", "icon": "fas fa-vials", "type": "college"},
+  {"id": 337, "name": "Оптик-оптометрист", "sphere": "medicine", "about": "Проверяет параметры зрения и помогает подобрать очки", "icon": "fas fa-eye", "type": "college"},
+  {"id": 338, "name": "Педагог-психолог", "sphere": "pedagogy", "about": "Помогает ученикам в учёбе и общении", "icon": "fas fa-chalkboard-user", "type": "vuz"}
+];
+
+draftProfessions.forEach(function(p) {
+    finalDatabase.push(Object.assign({ draft: true, type: 'vuz', cat: p.about, budget: 0, locations: [] }, p));
+});
+
+/* ========== ВОСТРЕБОВАННЫЕ ==========
+   Группы профессий из обзора рынка труда по данным Минтруда КР (economist.kg, 29.07.2026).
+   Это не рейтинг и не гарантия работы. Обновляйте список по свежим данным. */
+var HOT_IDS = new Set([4, 5, 6, 7, 8, 9, 12, 13, 15, 18, 19, 21, 25, 26, 36, 41, 44, 46, 47, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 60, 68, 69, 70, 71, 74, 75, 76, 77, 81, 82, 83, 86, 87, 88, 89, 90, 101, 102, 103, 113, 114, 121, 122, 123, 124, 129, 130, 131, 132, 133, 134, 135, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 214, 217, 218, 220, 236, 237, 238, 239, 300, 301, 302, 303, 304, 305, 306, 308, 312, 313, 314, 315, 331, 334, 335, 338]);
+window.onlyHot = false;
+window.toggleHotFilter = function(button) {
+    window.onlyHot = !window.onlyHot;
+    button.classList.toggle('active', window.onlyHot);
+    button.setAttribute('aria-pressed', window.onlyHot);
+    window.renderList();
+};
+
+/* ========== ФИЛЬТР ПО ГОРОДУ ========== */
+window.currentCity = '';
+function cityName(city) { return city === 'г. Кара-Кол' ? 'г. Каракол' : city; }
+function setupCityFilter() {
+    var select = document.getElementById('cityFilter');
+    if (!select) return;
+    var cities = [];
+    finalDatabase.forEach(function(item) {
+        item.locations.forEach(function(l) {
+            if (cities.indexOf(cityName(l.city)) === -1) cities.push(cityName(l.city));
+        });
+    });
+    cities.sort(function(a, b) { return a.localeCompare(b, 'ru'); });
+    cities.forEach(function(c) { select.add(new Option(c, c)); });
+    window.currentCity = select.value;
+    select.addEventListener('change', function() {
+        window.currentCity = select.value;
+        window.renderList();
+    });
+}
+
+function hotLabel(item) {
+    return HOT_IDS.has(item.id) ? '<p class="hot-label">🔥 Есть спрос на рынке труда</p>' : '';
+}
+
+/* ========== ИЗБРАННОЕ (хранится только в браузере пользователя) ========== */
+var favorites = [];
+try { favorites = JSON.parse(localStorage.getItem('sapatFavorites')) || []; } catch (e) {}
+if (!Array.isArray(favorites)) favorites = [];
+window.onlyFavorites = false;
+
+window.toggleFavorite = function(id) {
+    var index = favorites.indexOf(id);
+    if (index === -1) favorites.push(id); else favorites.splice(index, 1);
+    try { localStorage.setItem('sapatFavorites', JSON.stringify(favorites)); } catch (e) {}
+    if (window.onlyFavorites) { window.renderList(); return; }
+    var on = index === -1;
+    document.querySelectorAll('[data-fav="' + id + '"]').forEach(function(button) {
+        button.classList.toggle('on', on);
+        button.setAttribute('aria-pressed', on);
+        button.textContent = on ? '♥' : '♡';
+    });
+    updateFavoriteCount();
+};
+
+function updateFavoriteCount() {
+    var button = document.querySelector('.fav-filter');
+    if (button) button.textContent = '❤️ Избранное (' + favorites.length + ')';
+}
+
+window.toggleFavoritesFilter = function(button) {
+    window.onlyFavorites = !window.onlyFavorites;
+    button.classList.toggle('active', window.onlyFavorites);
+    button.setAttribute('aria-pressed', window.onlyFavorites);
+    window.renderList();
+};
+
 /* --- ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ --- */
 window.currentType = 'all';
 window.currentSphere = 'all';
@@ -2281,6 +2449,12 @@ window.renderList = function() {
         var searchableText = normalizeText([item.name, item.cat, item.sphere].concat(places).join(' '));
         var matchQuery = !query || searchableText.indexOf(query) !== -1;
 
+        /* Непроверенные профессии не участвуют в калькуляторе */
+        if (isSearchPage && item.draft) return false;
+        if (window.onlyHot && !HOT_IDS.has(item.id)) return false;
+        if (window.currentCity && !item.locations.some(function(l) { return cityName(l.city) === window.currentCity; })) return false;
+        if (window.onlyFavorites && favorites.indexOf(item.id) === -1) return false;
+
         if (isSearchPage && !isNaN(score) && score > 0) {
             return matchType && matchSphere && matchQuery && score >= getMinScore(item);
         }
@@ -2288,15 +2462,83 @@ window.renderList = function() {
         return matchType && matchSphere && matchQuery;
     });
 
-    filtered.sort((a, b) => getMinScore(b) - getMinScore(a));
+    filtered.sort((a, b) => (!!a.draft - !!b.draft) || getMinScore(b) - getMinScore(a));
     showResultsCount(targetContainer, filtered.length);
 
+    /* Открыта ссылка на одну профессию: ?p=номер */
+    if (window.singleId) filtered = finalDatabase.filter(function(item) { return item.id === window.singleId; });
+
+    /* Показываем по 20 карточек. При смене фильтров начинаем сначала */
+    var filterKey = [window.currentType, window.currentSphere, query, score, window.currentCity, window.onlyHot, window.onlyFavorites, window.singleId].join('|');
+    if (filterKey !== window.lastFilterKey) { window.lastFilterKey = filterKey; window.visibleLimit = PAGE_SIZE; }
+
     targetContainer.innerHTML = filtered.length
-        ? filtered.map(createCard).join('')
+        ? filtered.slice(0, window.visibleLimit).map(createCard).join('')
         : '<p style="grid-column: 1/-1; text-align: center; padding: 50px;">Ничего не найдено. Попробуйте изменить фильтры.</p>';
 
+    showMoreButton(targetContainer, filtered.length);
     window.setupRevealAnimations();
 };
+
+var PAGE_SIZE = 20;
+
+function showMoreButton(container, total) {
+    var box = document.getElementById('moreBox');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'moreBox';
+        container.parentNode.insertBefore(box, container.nextSibling);
+    }
+    box.innerHTML = '';
+    var button = document.createElement('button');
+    button.type = 'button';
+    if (window.singleId) {
+        button.textContent = 'Показать все профессии';
+        button.onclick = function() {
+            window.singleId = 0;
+            history.replaceState(null, '', location.pathname);
+            window.renderList();
+        };
+    } else if (total > window.visibleLimit) {
+        button.textContent = 'Показать ещё (осталось ' + (total - window.visibleLimit) + ')';
+        button.onclick = function() {
+            window.visibleLimit += PAGE_SIZE;
+            window.renderList();
+        };
+    } else return;
+    box.appendChild(button);
+}
+
+/* ========== ПОДЕЛИТЬСЯ ПРОФЕССИЕЙ ========== */
+window.shareProfession = function(id) {
+    var item = finalDatabase.find(function(p) { return p.id === id; });
+    var url = new URL('professions.html?p=' + id, location.href).href;
+    var copy = function() {
+        var manual = function() { window.prompt('Скопируй ссылку:', url); };
+        if (!navigator.clipboard) return manual();
+        navigator.clipboard.writeText(url).then(function() { alert('Ссылка скопирована'); }, manual);
+    };
+    if (!navigator.share) return copy();
+    navigator.share({ title: item.name, text: 'Посмотри профессию: ' + item.name, url: url })
+        .catch(function(error) { if (error.name !== 'AbortError') copy(); });
+};
+
+function shareButton(item) {
+    return '<button type="button" class="share-btn" onclick="event.stopPropagation(); shareProfession(' + item.id + ')">📤 Поделиться</button>';
+}
+
+/* ========== КНОПКА «НАВЕРХ» ========== */
+function setupTopButton() {
+    var button = document.createElement('button');
+    button.id = 'toTop';
+    button.type = 'button';
+    button.textContent = '↑';
+    button.setAttribute('aria-label', 'Наверх');
+    button.hidden = true;
+    button.onclick = function() { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    document.body.appendChild(button);
+    window.addEventListener('scroll', function() { button.hidden = window.scrollY < 700; }, { passive: true });
+}
 
 /* --- ФИЛЬТРЫ И КНОПКИ --- */
 window.filterCatalog = function(type, event) {
@@ -2322,6 +2564,7 @@ window.setProfessionQuery = function(value) {
 
 window.filterSchools = function() {
     var input = document.getElementById('userScore');
+    if (input && (input.value === '' || (Number(input.value) >= 0 && Number(input.value) <= ORT_MAX))) saveScore(input.value);
     if (input && input.value !== '') {
         var value = Number(input.value);
         if (value < 0 || value > ORT_MAX) {
@@ -2353,6 +2596,14 @@ window.setSearchSphere = function(sphere, element) {
 
 /* --- ЗАПУСК ПРИ ЗАГРУЗКЕ --- */
 document.addEventListener('DOMContentLoaded', function() {
+    setupCityFilter();
+    setupTopButton();
+    if (document.getElementById('all-list')) window.singleId = Number(new URLSearchParams(location.search).get('p')) || 0;
+    updateFavoriteCount();
+    ['myScore', 'userScore'].forEach(function(id) {
+        var field = document.getElementById(id);
+        if (field) field.value = myScore;
+    });
     var scoreInput = document.getElementById('userScore');
     if (scoreInput) {
         scoreInput.addEventListener('keydown', function(e) {
@@ -2390,7 +2641,8 @@ function openProfessionModal(itemId) {
         return;
     }
 
-    let listHtml = item.locations.map(loc => `
+    const places = item.locations.filter(l => !window.currentCity || cityName(l.city) === window.currentCity);
+    let listHtml = places.map(loc => `
         <div style="padding: 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
             <div>
                 <strong style="color: #2c3e50;">📍 ${loc.city}</strong><br>
@@ -2407,7 +2659,7 @@ function openProfessionModal(itemId) {
             <div style="background: #fff; width: 90%; max-width: 520px; padding: 24px; border-radius: 12px; max-height: 80vh; overflow-y: auto; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
                 <button onclick="document.getElementById('profModal').remove()" style="position: absolute; right: 15px; top: 15px; border: none; background: #eee; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: #333;">&times;</button>
                 <h3 style="margin-top: 0; color: #2c3e50; padding-right: 30px;">🎓 ${item.name}</h3>
-                <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 15px;">Доступно в учебных заведениях Кыргызстана (${item.locations.length}):</p>
+                <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 15px;">${window.currentCity ? 'Заведения в выбранном городе' : 'Доступно в учебных заведениях Кыргызстана'} (${places.length}):</p>
                 ${item.type === 'college' ? '<p style="background: #e8f8f5; color: #2c3e50; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 15px;"><strong>После 11 класса:</strong> для поступления в колледж нужен ОРТ. Балл по основному тесту: от ' + getMinScore(item) + '.<br><strong>После 9 класса:</strong> в колледж можно поступить без ОРТ, по свидетельству об основном общем образовании. Есть ли приём после 9 класса на нужную специальность, уточняйте в колледже.</p>' : ''}
                 <div style="border: 1px solid #eee; border-radius: 8px; overflow: hidden;">${listHtml}</div>
             </div>
@@ -2439,7 +2691,123 @@ function placesText(item) {
 }
 
 /* 2. Генерация карточки профессии */
+function favoriteButton(item) {
+    var on = favorites.indexOf(item.id) !== -1;
+    return '<button type="button" class="fav-btn' + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="Добавить в избранное" data-fav="' + item.id + '" onclick="event.stopPropagation(); toggleFavorite(' + item.id + ')">' + (on ? '♥' : '♡') + '</button>';
+}
+
+/* ========== МОЙ БАЛЛ ========== */
+var myScore = '';
+try { myScore = localStorage.getItem('sapatScore') || ''; } catch (e) {}
+
+function saveScore(value) {
+    var number = Number(value);
+    myScore = value !== '' && number >= 0 && number <= ORT_MAX ? String(number) : '';
+    try { localStorage.setItem('sapatScore', myScore); } catch (e) {}
+}
+
+window.setMyScore = function(value) {
+    saveScore(value);
+    window.renderList();
+};
+
+function scoreStatus(item) {
+    if (myScore === '') return '';
+    var min = getMinScore(item);
+    var note = item.type === 'college' ? ' (после 11 кл.)' : '';
+    if (!min) return '<p class="score-status ok">✅ ОРТ не нужен</p>';
+    if (Number(myScore) >= min) return '<p class="score-status ok">✅ Твой балл не ниже минимума' + note + '</p>';
+    return '<p class="score-status no">До минимума не хватает: ' + (min - Number(myScore)) + note + '</p>';
+}
+
+/* ========== СРАВНЕНИЕ ПРОФЕССИЙ (до 3) ========== */
+var compareIds = [];
+
+function compareButton(item) {
+    var on = compareIds.indexOf(item.id) !== -1;
+    return '<button type="button" class="compare-btn' + (on ? ' on' : '') + '" data-compare="' + item.id + '" aria-pressed="' + on + '" onclick="event.stopPropagation(); toggleCompare(' + item.id + ')">' + (on ? '✓ В сравнении' : '⚖️ Сравнить') + '</button>';
+}
+
+window.toggleCompare = function(id) {
+    var index = compareIds.indexOf(id);
+    if (index !== -1) compareIds.splice(index, 1);
+    else if (compareIds.length < 3) compareIds.push(id);
+    else { alert('Можно сравнить не больше 3 профессий. Убери одну из выбранных.'); return; }
+    updateCompare();
+};
+
+window.clearCompare = function() {
+    compareIds = [];
+    updateCompare();
+};
+
+function updateCompare() {
+    document.querySelectorAll('[data-compare]').forEach(function(button) {
+        var on = compareIds.indexOf(Number(button.dataset.compare)) !== -1;
+        button.classList.toggle('on', on);
+        button.setAttribute('aria-pressed', on);
+        button.textContent = on ? '✓ В сравнении' : '⚖️ Сравнить';
+    });
+    var bar = document.getElementById('compareBar');
+    if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'compareBar';
+        document.body.appendChild(bar);
+    }
+    bar.hidden = !compareIds.length;
+    document.body.classList.toggle('comparing', compareIds.length > 0);
+    bar.innerHTML = '<button type="button" class="compare-open" onclick="openCompare()"' + (compareIds.length < 2 ? ' disabled' : '') + '>' +
+        (compareIds.length < 2 ? 'Выбери ещё одну профессию' : 'Сравнить: ' + compareIds.length) + '</button>' +
+        '<button type="button" class="compare-clear" onclick="clearCompare()">Очистить</button>';
+}
+
+function priceLabel(item) {
+    if (item.type === 'vocational_school') return 'Бесплатно / Лицей';
+    return item.price === 0 ? 'Бесплатно (Госзаказ)' : '~ ' + item.price.toLocaleString() + ' сом/год';
+}
+
+window.openCompare = function() {
+    var items = compareIds.map(function(id) { return finalDatabase.find(function(p) { return p.id === id; }); });
+    var rows = [
+        ['Тип', function(i) { return { vuz: 'ВУЗ', college: 'Колледж', vocational_school: 'Проф. лицей' }[i.type]; }],
+        ['Срок', function(i) { return i.time; }],
+        ['Мин. балл ОРТ', function(i) { return (getMinScore(i) || 'Без ОРТ') + (i.type === 'college' ? ' (после 11 кл.; после 9 кл. без ОРТ)' : ''); }],
+        ['Стоимость', priceLabel],
+        ['Города', function(i) { return Array.from(new Set(i.locations.map(function(l) { return cityName(l.city).replace('г. ', ''); }))).join(', '); }]
+    ];
+    if (myScore !== '') rows.push(['Твой балл: ' + myScore, scoreStatus]);
+    var head = '<tr>' + items.map(function(i) { return '<th>' + i.name + '</th>'; }).join('') + '</tr>';
+    var body = rows.map(function(row) {
+        return '<tr class="compare-label"><td colspan="' + items.length + '">' + row[0] + '</td></tr><tr>' +
+            items.map(function(i) { return '<td>' + row[1](i) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    document.body.insertAdjacentHTML('beforeend', '<div id="compareModal" role="dialog" aria-modal="true" aria-label="Сравнение профессий"><div class="compare-box">' +
+        '<button type="button" class="compare-close" aria-label="Закрыть" onclick="closeCompare()">&times;</button><h3>Сравнение профессий</h3>' +
+        '<table>' + head + body + '</table><p class="compare-note">Данные ориентировочные. Уточняйте их в приёмной комиссии.</p></div></div>');
+};
+
+window.closeCompare = function() {
+    var modal = document.getElementById('compareModal');
+    if (modal) modal.remove();
+};
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') window.closeCompare(); });
+
+/* Значок профессии и сердечко справа */
+function cardTools(item) {
+    return '<span class="card-tools"><i class="' + item.icon + (item.icon.indexOf('fas ') === 0 ? '' : ' fas') + '" aria-hidden="true"></i>' + favoriteButton(item) + '</span>';
+}
+
+function createDraftCard(item) {
+    return '<div class="feature-card">' +
+        '<div class="card-header"><span class="badge draft">' + { vuz: 'ВУЗ', college: 'Колледж', vocational_school: 'Проф. обучение' }[item.type] + ' · проверяется</span>' + cardTools(item) + '</div>' +
+        '<div class="card-body"><h3>' + item.name + '</h3>' +
+        '<p class="univ-name">' + item.about + '.</p>' + hotLabel(item) +
+        '<p class="draft-note">Где учиться, стоимость и балл в этом каталоге пока не проверены.</p>' + shareButton(item) + '</div>' +
+    '</div>';
+}
+
 function createCard(item) {
+    if (item.draft) return createDraftCard(item);
     const specialClass = item.special ? 'special' : '';
     let typeLabel = '';
 
@@ -2462,11 +2830,11 @@ function createCard(item) {
     return '<div class="feature-card ' + specialClass + '" onclick="openProfessionModal(' + item.id + ')" style="cursor: pointer;">' +
         '<div class="card-header">' +
             '<span class="badge ' + item.type + '">' + typeLabel + '</span>' +
-            '<i class="fas ' + item.icon + '"></i>' +
+            cardTools(item) +
         '</div>' +
         '<div class="card-body">' +
             '<h3>' + item.name + '</h3>' +
-            '<p class="univ-name">' + placesText(item) + '</p>' +
+            '<p class="univ-name">' + placesText(item) + '</p>' + hotLabel(item) + scoreStatus(item) +
             '<div class="stats">' +
                 '<div class="stat-item"><span>Срок обучения:</span><strong>' + item.time + '</strong></div>' +
                 '<div class="stat-item"><span>' + (item.type === 'college' ? 'После 11 кл. (ОРТ):' : 'Мин. балл ОРТ:') + '</span><strong>' + (getMinScore(item) ? (item.type === 'college' ? 'от ' : '') + getMinScore(item) : 'Без ОРТ') + '</strong></div>' +
@@ -2474,7 +2842,7 @@ function createCard(item) {
             '</div>' +
             '<button class="map-btn" onclick="event.stopPropagation(); openProfessionModal(' + item.id + ')">' +
                 '<i class="fas fa-map-marker-alt"></i> Выбрать город и ВУЗ' +
-            '</button>' +
+            '</button>' + compareButton(item) + shareButton(item) +
         '</div>' +
         '<div class="card-footer">' +
             '<p class="price">' + priceText + '</p>' +

@@ -879,3 +879,84 @@ body::after {
     .feature-card:hover, .info-card:hover, .prof-card:hover, .tab-btn:hover { transform: none !important; }
     .prof-img, .prof-card:hover .prof-img { filter: none; opacity: 0.9; transform: none; }
 }
+
+/* ИЗБРАННОЕ И НОВЫЕ ПРОФЕССИИ */
+.fav-row { display: flex; justify-content: center; margin: 8px 0; }
+.fav-btn { width: 40px; height: 40px; flex: 0 0 auto; margin-left: auto; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #64748b; font-size: 20px; line-height: 1; cursor: pointer; }
+.fav-btn.on { background: #fff6cc; border-color: #e0b000; color: #a87900; }
+.badge.draft { background: #64748b; }
+.draft-note { font-size: 0.85rem; }
+
+/* МИНИ-ТЕСТ, ГОРОД, СПРОС */
+.fav-row { flex-wrap: wrap; gap: 8px; }
+.city-row { display: flex; justify-content: center; margin-bottom: 10px; }
+#cityFilter { width: 100%; max-width: 320px; padding: 9px 12px; font-size: 16px; color: #e2e8f0; background: #181c25; border: 1px solid #334155; border-radius: 10px; }
+.score-note a { color: #1abc9c; }
+.hot-label { font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+.quiz { max-width: 720px; margin: 0 auto; padding: 20px 14px; background: #181c25; border-radius: 16px; text-align: center; }
+.quiz h3 { margin: 6px 0; }
+.quiz-step { color: #94a3b8; font-size: 0.9rem; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.quiz-options > * { min-height: 44px; padding: 8px 10px; display: flex; align-items: center; justify-content: center; border: 1px solid #334155; border-radius: 10px; background: #0f1217; color: #e2e8f0; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+.quiz-options > *:hover, .quiz-options > *:focus-visible { border-color: #1abc9c; }
+.quiz-options > :only-child { grid-column: 1 / -1; background: #1abc9c; color: #0f1217; font-weight: 700; }
+@media (max-width: 420px) { .quiz-options { grid-template-columns: 1fr; } }
+
+/* ЗНАЧОК ПРОФЕССИИ И ЗВЕЗДА */
+.card-header .card-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.card-tools .fav-btn { width: 32px; height: 32px; margin: 0; border: 0; background: transparent; font-size: 22px; }
+.card-tools .fav-btn.on { background: transparent; color: #d99a00; }
+
+/* СЕРДЕЧКО */
+.card-tools .fav-btn { width: 52px; height: 52px; border: 2px solid #f43f5e; border-radius: 50%; background: #fff1f3; color: #e11d48; font-size: 32px; line-height: 1; }
+.card-tools .fav-btn.on { background: #e11d48; color: #fff; }
+
+/* МОЙ БАЛЛ */
+.score-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+#myScore { width: 150px; padding: 9px 12px; font-size: 16px; color: #e2e8f0; background: #181c25; border: 1px solid #334155; border-radius: 10px; }
+.score-status { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; padding: 6px 10px; border-radius: 8px; }
+.feature-card .score-status.ok, .score-status.ok { background: #dcfce7; color: #166534 !important; }
+.feature-card .score-status.no, .score-status.no { background: #fee2e2; color: #991b1b !important; }
+
+/* СРАВНЕНИЕ */
+.compare-btn { width: 100%; min-height: 40px; margin-top: 8px; border: 2px solid #1abc9c; border-radius: 8px; background: #fff; color: #0f6f5c; font-weight: 700; cursor: pointer; }
+.compare-btn.on { background: #1abc9c; color: #0f1217; }
+body.comparing { padding-bottom: 76px; }
+#compareBar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; display: flex; justify-content: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #181c25; border-top: 2px solid #1abc9c; }
+#compareBar[hidden] { display: none; }
+#compareBar button { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 0; font-weight: 700; cursor: pointer; }
+.compare-open { flex: 1; max-width: 360px; background: #1abc9c; color: #0f1217; }
+.compare-open:disabled { opacity: 0.6; cursor: default; }
+.compare-clear { background: #334155; color: #fff; }
+#compareModal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.7); }
+.compare-box { position: relative; width: 96%; max-width: 820px; max-height: 88vh; overflow: auto; padding: 16px 10px; border-radius: 14px; background: #fff; color: #1a1a1a; }
+.compare-box h3 { padding-right: 46px; margin-bottom: 12px; }
+.compare-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #eee; font-size: 24px; cursor: pointer; }
+.compare-box table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; overflow-wrap: anywhere; }
+.compare-box th, .compare-box td { padding: 7px 5px; text-align: left; vertical-align: top; }
+.compare-label td { padding-top: 10px; border-top: 1px solid #ddd; color: #64748b; font-size: 12px; font-weight: 700; }
+.compare-box .score-status { font-size: 12px; padding: 4px; }
+.compare-note { margin-top: 12px; font-size: 12px; color: #64748b; }
+
+/* КРУПНЫЕ ЗНАЧКИ ПРОФЕССИЙ, КАК РАНЬШЕ (сердечко слева от значка) */
+.card-header .card-tools { gap: 12px; }
+.card-tools .fav-btn { order: 1; }
+.feature-card .card-header .card-tools > i { order: 2; display: inline-block; min-width: 46px; text-align: center; font-size: 2.6rem; line-height: 1; color: #1abc9c; }
+@media (max-width: 700px) {
+    .feature-card .card-header .card-tools > i { font-size: 40px; }
+}
+
+/* СЕРДЕЧКО СЛЕВА, ЗНАЧОК ПРОФЕССИИ ОДИН СПРАВА */
+.feature-card .card-header { justify-content: flex-start; align-items: center; gap: 10px; }
+.card-header .card-tools { display: contents; }
+.card-header .badge { order: 0; }
+.card-tools .fav-btn { order: 1; }
+.feature-card .card-header .card-tools > i { order: 2; margin-left: auto; }
+
+/* ПОКАЗАТЬ ЕЩЁ, ПОДЕЛИТЬСЯ, НАВЕРХ */
+#moreBox { text-align: center; margin: 8px 0 20px; }
+#moreBox button { width: 100%; max-width: 360px; min-height: 48px; border: 0; border-radius: 12px; background: #1abc9c; color: #0f1217; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.share-btn { width: 100%; min-height: 40px; margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; font-weight: 600; cursor: pointer; }
+#toTop { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 1400; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #1abc9c; color: #0f1217; font-size: 26px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.4); cursor: pointer; }
+#toTop[hidden] { display: none; }
+body.comparing #toTop { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
