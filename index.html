@@ -8,7 +8,7 @@
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=11">
     
     <style>
     :root {
@@ -108,6 +108,7 @@
     @media (max-width: 1024px) { .grid-container { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .grid-container { grid-template-columns: 1fr; } }
     </style>
+    <script src="settings.js?v=11"></script>
 </head>
 <body>
 <nav class="navbar">
@@ -180,6 +181,13 @@
             <p><strong>ОРТ 2027:</strong> следите за объявлениями ЦООМО на сайте <a href="https://testing.kg" target="_blank" rel="noopener" style="color: var(--brand-turquoise);">testing.kg</a>.</p>
         </div>
 
+        <h2 class="section-title">Какая сфера <span style="color:var(--brand-turquoise);">тебе подходит?</span></h2>
+        <section class="quiz" id="quiz">
+            <p class="quiz-step" id="quizStep">6 коротких вопросов. Это подсказка для поиска, а не психологический тест.</p>
+            <h3 id="quizQuestion"></h3>
+            <div class="quiz-options" id="quizOptions" aria-live="polite"><button type="button" onclick="quizStart()">Начать тест</button></div>
+        </section>
+
         <h2 class="section-title">Каталог <span style="color:var(--brand-turquoise);">Профессии</span></h2>
         
         <div class="grid-container" style="margin-bottom: 80px;">
@@ -243,6 +251,47 @@
             <div class="footer-bottom">Email: 📝sapatkana.com@gmail.com</div>
         </div>
     </footer>
+
+    <script>
+        /* МИНИ-ТЕСТ: каждый ответ даёт по баллу сферам */
+        const SPHERES = { it:'IT', tech:'Техника', construction:'Строительство', production:'Производство', transport:'Транспорт', medicine:'Медицина', science:'Наука', agriculture:'Сельское хозяйство', pedagogy:'Педагогика', humanities:'Гуманитарные', jurisprudence:'Юриспруденция', economy:'Экономика', services:'Сервис', art:'Искусство' };
+        const QUIZ = [
+            ['Какие уроки тебе интереснее?', [['Математика и информатика','it economy tech'],['Биология и химия','medicine science agriculture'],['История, языки, обществознание','jurisprudence humanities pedagogy'],['Труд, черчение, рисование','construction art production']]],
+            ['Чем приятнее заняться в свободное время?', [['Разбираться в технике и программах','it tech'],['Помогать и объяснять','pedagogy medicine'],['Придумывать и рисовать','art services'],['Мастерить своими руками','production construction']]],
+            ['Где тебе хотелось бы работать?', [['За компьютером','it economy'],['С людьми','services pedagogy humanities'],['На объекте или в дороге','construction transport'],['В лаборатории или на природе','science agriculture medicine']]],
+            ['Что у тебя получается лучше?', [['Считать и планировать','economy transport'],['Спорить и доказывать','jurisprudence humanities'],['Замечать детали','medicine science it'],['Чинить и собирать','tech production']]],
+            ['Какой результат радует больше?', [['Человеку стало лучше','medicine pedagogy'],['Что-то построено или заработало','construction tech'],['Получилось красиво','art services'],['Восстановлена справедливость','jurisprudence']]],
+            ['Что тебе ближе?', [['Новые технологии','it science tech'],['Бизнес и деньги','economy services'],['Машины, поезда, самолёты','transport tech'],['Растения и животные','agriculture science']]]
+        ];
+        let quizIndex = 0, quizScores = {};
+        function quizStart() { quizIndex = 0; quizScores = {}; quizShow(); }
+        function quizButton(box, text, action) {
+            const b = document.createElement('button');
+            b.type = 'button'; b.textContent = text; b.onclick = action; box.appendChild(b);
+        }
+        function quizShow() {
+            const box = document.getElementById('quizOptions');
+            const title = document.getElementById('quizQuestion');
+            const step = document.getElementById('quizStep');
+            box.innerHTML = '';
+            if (quizIndex < QUIZ.length) {
+                step.textContent = 'Вопрос ' + (quizIndex + 1) + ' из ' + QUIZ.length;
+                title.textContent = QUIZ[quizIndex][0];
+                QUIZ[quizIndex][1].forEach(([text, spheres]) => quizButton(box, text, () => {
+                    spheres.split(' ').forEach(s => quizScores[s] = (quizScores[s] || 0) + 1);
+                    quizIndex++; quizShow();
+                }));
+                return;
+            }
+            step.textContent = 'Начни изучать с этих сфер. Нажми, чтобы увидеть профессии.';
+            title.textContent = 'Твой результат';
+            Object.keys(quizScores).sort((a, b) => quizScores[b] - quizScores[a]).slice(0, 3).forEach(s => {
+                const a = document.createElement('a');
+                a.href = 'professions.html?sphere=' + s; a.textContent = SPHERES[s] + ' →'; box.appendChild(a);
+            });
+            quizButton(box, 'Пройти заново', quizStart);
+        }
+    </script>
 
     <script>
         function setupIndexAnimations() {

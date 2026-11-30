@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог заведений | Sapat.Kana</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=11">
     
     <style>
         /* Применяем фирменные цвета */
@@ -70,6 +70,7 @@
             margin-top: 30px;
         }
     </style>
+    <script src="settings.js?v=11"></script>
 </head>
 <body>
     <nav class="navbar">
@@ -155,6 +156,19 @@
       <p><strong>После 9 класса:</strong> в колледж можно поступить без ОРТ, по свидетельству об основном общем образовании. Есть ли приём после 9 класса на нужную специальность, уточняйте в колледже.</p>
     </div>
 
+    <div class="fav-row">
+      <button type="button" class="tab-btn fav-filter" aria-pressed="false" onclick="window.toggleFavoritesFilter(this)">❤️ Избранное</button>
+      <button type="button" class="tab-btn hot-filter" aria-pressed="false" onclick="window.toggleHotFilter(this)">🔥 Востребованные</button>
+    </div>
+    <div class="score-row">
+      <label for="myScore">🎯 Мой балл ОРТ:</label>
+      <input type="number" id="myScore" min="0" max="245" inputmode="numeric" placeholder="например, 125" onchange="window.setMyScore(this.value)">
+    </div>
+    <div class="city-row">
+      <select id="cityFilter" aria-label="Город"><option value="">📍 Все города</option></select>
+    </div>
+    <p class="score-note">🔥 отмечает профессии из групп, на которые есть спрос по <a href="https://economist.kg/ekonomika/2026/07/29/rynok-truda-kr-vostrebovannye-professii-zarplaty-2026/" target="_blank" rel="noopener">обзору рынка труда (июль 2026)</a>. Это не гарантия работы. При выборе города скрываются профессии, для которых заведения пока не указаны.</p>
+
     <div id="all-list" class="results-grid"></div>
     </main>
 
@@ -199,6 +213,6 @@
         </div>
     </footer>
 
-    <script src="javascript.js"></script>
+    <script src="javascript.js?v=11"></script>
 </body>
 </html>

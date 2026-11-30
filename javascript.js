@@ -2446,7 +2446,7 @@ window.renderList = function() {
         var matchType = (window.currentType === 'all' || item.type === window.currentType);
         var matchSphere = (window.currentSphere === 'all' || item.sphere === window.currentSphere);
         var places = (item.locations || []).map(function(l) { return l.univ + ' ' + l.city; });
-        var searchableText = normalizeText([item.name, item.cat, item.sphere].concat(places).join(' '));
+        var searchableText = normalizeText([item.name, window.tr ? window.tr(item.name) : '', item.cat, item.sphere].concat(places).join(' '));
         var matchQuery = !query || searchableText.indexOf(query) !== -1;
 
         /* Непроверенные профессии не участвуют в калькуляторе */
@@ -2519,7 +2519,7 @@ window.shareProfession = function(id) {
         navigator.clipboard.writeText(url).then(function() { alert('Ссылка скопирована'); }, manual);
     };
     if (!navigator.share) return copy();
-    navigator.share({ title: item.name, text: 'Посмотри профессию: ' + item.name, url: url })
+    navigator.share({ title: window.tr ? window.tr(item.name) : item.name, text: window.tr ? window.tr(item.name) : item.name, url: url })
         .catch(function(error) { if (error.name !== 'AbortError') copy(); });
 };
 
@@ -2797,11 +2797,17 @@ function cardTools(item) {
     return '<span class="card-tools"><i class="' + item.icon + (item.icon.indexOf('fas ') === 0 ? '' : ' fas') + '" aria-hidden="true"></i>' + favoriteButton(item) + '</span>';
 }
 
+/* Полезные предметы и кнопка «Нашёл ошибку?» (из settings.js) */
+function extras(item) {
+    if (!window.subjectsHtml) return '';
+    return window.subjectsHtml(item) + '<button type="button" class="report-link" onclick="event.stopPropagation(); openReport(' + item.id + ')">⚠️ <span>Нашёл ошибку?</span></button>';
+}
+
 function createDraftCard(item) {
     return '<div class="feature-card">' +
         '<div class="card-header"><span class="badge draft">' + { vuz: 'ВУЗ', college: 'Колледж', vocational_school: 'Проф. обучение' }[item.type] + ' · проверяется</span>' + cardTools(item) + '</div>' +
         '<div class="card-body"><h3>' + item.name + '</h3>' +
-        '<p class="univ-name">' + item.about + '.</p>' + hotLabel(item) +
+        '<p class="univ-name">' + item.about + '.</p>' + hotLabel(item) + extras(item) +
         '<p class="draft-note">Где учиться, стоимость и балл в этом каталоге пока не проверены.</p>' + shareButton(item) + '</div>' +
     '</div>';
 }
@@ -2834,7 +2840,7 @@ function createCard(item) {
         '</div>' +
         '<div class="card-body">' +
             '<h3>' + item.name + '</h3>' +
-            '<p class="univ-name">' + placesText(item) + '</p>' + hotLabel(item) + scoreStatus(item) +
+            '<p class="univ-name">' + placesText(item) + '</p>' + hotLabel(item) + scoreStatus(item) + extras(item) +
             '<div class="stats">' +
                 '<div class="stat-item"><span>Срок обучения:</span><strong>' + item.time + '</strong></div>' +
                 '<div class="stat-item"><span>' + (item.type === 'college' ? 'После 11 кл. (ОРТ):' : 'Мин. балл ОРТ:') + '</span><strong>' + (getMinScore(item) ? (item.type === 'college' ? 'от ' : '') + getMinScore(item) : 'Без ОРТ') + '</strong></div>' +
