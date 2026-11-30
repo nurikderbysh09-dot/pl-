@@ -763,3 +763,80 @@ body::after {
 /* ПАМЯТКА ДЛЯ 9 И 11 КЛАССОВ */
 .grade-note { max-width: 760px; margin: 0 auto 16px; padding: 14px 18px; background: #181c25; border-left: 4px solid #1abc9c; border-radius: 12px; }
 .grade-note p + p { margin-top: 8px; }
+
+/* ========== АДАПТАЦИЯ ДЛЯ СМАРТФОНОВ ========== */
+@media (max-width: 700px) {
+    /* Меню: сетка 2×2, крупные кнопки; не закрывает экран при прокрутке */
+    .navbar { position: static !important; }
+    .navbar .nav-container { padding: 0 12px !important; }
+    .navbar .nav-links { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
+    .navbar .nav-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px !important; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; text-align: center; }
+    .navbar .nav-links a::after { display: none; }
+    .navbar .nav-links a.active { border-color: #1abc9c; }
+
+    /* Меньше пустого места */
+    main.container { margin: 20px auto !important; padding: 0 14px !important; }
+    .section-title { font-size: 1.4rem !important; letter-spacing: 1px !important; margin: 24px 0 18px !important; }
+    h2[style*="1.2rem"] { font-size: 0.9rem !important; padding: 0 14px; }
+
+    /* Главная: разделы по два в ряд, профессии в один столбец */
+    .grid-container { grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin-bottom: 20px !important; }
+    .grid-container:has(.prof-card) { grid-template-columns: 1fr !important; }
+    .info-card { padding: 18px 8px !important; }
+    .info-card i { font-size: 1.6rem; margin-bottom: 8px; }
+    .info-card::after { display: none; }
+    .prof-img { height: 150px !important; }
+    .answer-box { margin: 8px 0 24px !important; }
+
+    /* Фильтры: одна строка, которую листают пальцем */
+    .tabs, .tabs-tags, div:has(> .tab-btn) {
+        flex-wrap: nowrap !important; justify-content: flex-start !important;
+        overflow-x: auto; width: 100%; max-width: 100%; margin: 0 !important;
+        padding: 4px 2px 10px !important; gap: 8px !important;
+        -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+    }
+    .tab-btn { flex: 0 0 auto; min-height: 44px; padding: 8px 14px !important; white-space: nowrap; transform: none !important; box-shadow: none !important; }
+    .filter-section { margin-bottom: 16px !important; }
+    .filter-section::before, .search-container-box h2::after { content: 'Листайте фильтры вбок →'; display: block; color: #94a3b8; font-size: 0.8rem; text-align: center; font-weight: 400; }
+
+    /* Калькулятор: поле и кнопка во всю ширину */
+    .search-container-box { padding: 20px 12px !important; margin-bottom: 16px !important; }
+    .search-container-box h2 { font-size: 1.5rem !important; margin-bottom: 16px !important; }
+    .search-container-box > div { gap: 8px !important; }
+    .search-container-box > div > div { min-width: 0; align-self: stretch; }
+    .search-container-box > div > div:last-child { flex-direction: column; align-items: stretch !important; margin-top: 8px !important; }
+    input#userScore { width: 100% !important; min-height: 50px; }
+    .btn-search { width: 100%; min-height: 50px; }
+
+    /* Пояснения и список */
+    .grade-note, .score-note { font-size: 0.9rem; }
+    .results-grid { grid-template-columns: 1fr !important; gap: 16px !important; margin-top: 8px !important; padding: 12px 0 !important; }
+    #schoolsContainer > div { padding: 22px 16px !important; min-height: 0; }
+    .feature-card { height: auto; }
+    .feature-card h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+    .stat-item { gap: 12px; }
+    .stat-item strong { text-align: right; }
+    .map-btn { min-height: 46px; }
+
+    /* Окно со списком заведений */
+    #profModal { align-items: flex-end !important; }
+    #profModal > div { width: 100% !important; max-width: 100% !important; max-height: 88vh !important; max-height: 88dvh !important; padding: 18px 14px !important; border-radius: 18px 18px 0 0 !important; overscroll-behavior: contain; }
+    #profModal button { width: 44px !important; height: 44px !important; top: 8px !important; right: 8px !important; }
+    #profModal h3 { padding-right: 48px !important; font-size: 1.1rem; }
+    #profModal a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; }
+
+    /* Футер */
+    .site-footer { margin-top: 40px; }
+    .footer-chip { padding: 11px 14px; }
+    .footer-faq-item summary { padding: 4px 0; }
+
+    /* Лёгкий фон: меньше нагрузка на телефон */
+    body { background-attachment: scroll; }
+    body::before, body::after { animation: none; }
+}
+
+/* Сенсорные экраны: без «залипающего» увеличения при касании */
+@media (hover: none) {
+    .feature-card:hover, .info-card:hover, .prof-card:hover, .tab-btn:hover { transform: none !important; }
+    .prof-img, .prof-card:hover .prof-img { filter: none; opacity: 0.9; transform: none; }
+}
