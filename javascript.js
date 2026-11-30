@@ -225,7 +225,7 @@ const finalDatabase = [
     name: 'Автомеханик и диагност инжекторных систем',
     sphere: 'tech',
     cat: 'Начальное проф. образование',
-    icon: 'fas fa-car-wrench',
+    icon: 'fas fa-wrench',
     time: '1 год - 2 года',
     budget: 0,
     price: 0,
@@ -386,7 +386,7 @@ const finalDatabase = [
     cat: 'Дизайн и искусство',
     icon: 'fas fa-palette',
     time: '2 года 10 мес (Колледж) / 4 года (ВУЗ)',
-    budget: 60-120,
+    budget: 60,
     price: 45000,
     type: 'college',
     locations: [
@@ -872,7 +872,7 @@ const finalDatabase = [
     name: 'Врач-хирург (Общая хирургия)',
     sphere: 'medicine',
     cat: 'Высшее медицинское образование',
-    icon: 'fas fa-scalpel',
+    icon: 'fas fa-user-doctor',
     time: '6 лет + 2 года ординатура',
     budget: 135,
     price: 125000,
@@ -2231,6 +2231,34 @@ window.setupRevealAnimations = function() {
     });
 };
 
+/* --- ОФИЦИАЛЬНЫЕ МИНИМАЛЬНЫЕ ПОРОГИ ОРТ (приём 2026, основной тест) ---
+   Обновляйте эту таблицу каждый год. Берётся порог для КОНТРАКТА (самый низкий).
+   Колледжи: порог действует при поступлении после 11 класса. */
+var ORT_FLOORS = {
+    vuz:     { general: 110, medicine: 110, pedagogy: 115, agriculture: 100 },
+    college: { general: 90,  medicine: 90,  pedagogy: 90,  agriculture: 80 }
+};
+var ORT_MAX = 245;
+
+/* Балл для карточки и калькулятора: не может быть ниже официального порога */
+function getMinScore(item) {
+    var floors = ORT_FLOORS[item.type];
+    if (!floors) return 0;
+    return Math.max(item.budget, floors[item.sphere] || floors.general);
+}
+
+function showResultsCount(container, count) {
+    var el = document.getElementById('resultsCount');
+    if (!el) {
+        el = document.createElement('p');
+        el.id = 'resultsCount';
+        el.className = 'results-count';
+        el.setAttribute('aria-live', 'polite');
+        container.parentNode.insertBefore(el, container);
+    }
+    el.textContent = 'Найдено направлений: ' + count;
+}
+
 /* --- УНИВЕРСАЛЬНЫЙ РЕНДЕР СПИСКА --- */
 window.renderList = function() {
     var searchContainer = document.getElementById('schoolsContainer');
@@ -2249,17 +2277,19 @@ window.renderList = function() {
     var filtered = finalDatabase.filter(function(item) {
         var matchType = (window.currentType === 'all' || item.type === window.currentType);
         var matchSphere = (window.currentSphere === 'all' || item.sphere === window.currentSphere);
-        var searchableText = normalizeText([item.name, item.cat, item.sphere].join(' '));
+        var places = (item.locations || []).map(function(l) { return l.univ + ' ' + l.city; });
+        var searchableText = normalizeText([item.name, item.cat, item.sphere].concat(places).join(' '));
         var matchQuery = !query || searchableText.indexOf(query) !== -1;
 
         if (isSearchPage && !isNaN(score) && score > 0) {
-            return matchType && matchSphere && matchQuery && score >= item.budget;
+            return matchType && matchSphere && matchQuery && score >= getMinScore(item);
         }
 
         return matchType && matchSphere && matchQuery;
     });
 
-    filtered.sort((a, b) => b.budget - a.budget);
+    filtered.sort((a, b) => getMinScore(b) - getMinScore(a));
+    showResultsCount(targetContainer, filtered.length);
 
     targetContainer.innerHTML = filtered.length
         ? filtered.map(createCard).join('')
@@ -2291,6 +2321,14 @@ window.setProfessionQuery = function(value) {
 };
 
 window.filterSchools = function() {
+    var input = document.getElementById('userScore');
+    if (input && input.value !== '') {
+        var value = Number(input.value);
+        if (value < 0 || value > ORT_MAX) {
+            alert('Введите балл от 0 до ' + ORT_MAX);
+            return;
+        }
+    }
     var title = document.getElementById('resultsTitle');
     if (title) title.style.display = 'block';
     window.renderList();
@@ -2315,46 +2353,29 @@ window.setSearchSphere = function(sphere, element) {
 
 /* --- ЗАПУСК ПРИ ЗАГРУЗКЕ --- */
 document.addEventListener('DOMContentLoaded', function() {
+    var scoreInput = document.getElementById('userScore');
+    if (scoreInput) {
+        scoreInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') window.filterSchools();
+        });
+    }
+
+    /* Переход с главной: professions.html?sphere=it */
+    var sphere = new URLSearchParams(window.location.search).get('sphere');
+    if (sphere && document.getElementById('all-list')) {
+        var button = document.querySelector('[onclick*="filterByCategory(\'' + CSS.escape(sphere) + '\'"]');
+        if (button) {
+            window.currentSphere = sphere;
+            button.parentElement.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+            button.classList.add('active');
+        }
+    }
+
     if (document.getElementById('all-list')) {
         window.renderList();
     }
     window.setupRevealAnimations();
 });
-
-/* --- ЗВЁЗДЫ НА ФОНЕ --- */
-function createGrokStar() {
-    const container = document.getElementById('grokStarsField');
-    if (!container) return;
-
-    const star = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    star.setAttribute("viewBox", "0 0 24 24");
-    star.classList.add("grok-star");
-
-    const colors = ['#ffffff', '#1abc9c'];
-    const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    star.style.fill = randomColor;
-
-    star.innerHTML = '<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>';
-
-    star.style.position = 'absolute';
-    star.style.left = Math.random() * 100 + 'vw';
-    star.style.top = Math.random() * 100 + 'vh';
-    
-    const size = Math.random() * 12 + 10;
-    star.style.width = size + 'px';
-    star.style.height = size + 'px';
-    star.style.filter = 'drop-shadow(0 0 6px ' + (randomColor === '#ffffff' ? 'rgba(255,255,255,0.5)' : 'rgba(26,188,156,0.5)') + ')';
-
-    container.appendChild(star);
-    setTimeout(function() { star.remove(); }, 2500);
-}
-
-setInterval(function() {
-    if (document.visibilityState === 'visible') {
-        createGrokStar();
-    }
-}, 700);
-
 
 /* ========================================================
    МОДАЛЬНОЕ ОКНО И КАРТОЧКИ (В САМОМ КОНЦЕ ФАЙЛА)
@@ -2387,6 +2408,7 @@ function openProfessionModal(itemId) {
                 <button onclick="document.getElementById('profModal').remove()" style="position: absolute; right: 15px; top: 15px; border: none; background: #eee; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: #333;">&times;</button>
                 <h3 style="margin-top: 0; color: #2c3e50; padding-right: 30px;">🎓 ${item.name}</h3>
                 <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 15px;">Доступно в учебных заведениях Кыргызстана (${item.locations.length}):</p>
+                ${item.type === 'college' ? '<p style="background: #e8f8f5; color: #2c3e50; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 15px;"><strong>После 11 класса:</strong> для поступления в колледж нужен ОРТ. Балл по основному тесту: от ' + getMinScore(item) + '.<br><strong>После 9 класса:</strong> в колледж можно поступить без ОРТ, по свидетельству об основном общем образовании. Есть ли приём после 9 класса на нужную специальность, уточняйте в колледже.</p>' : ''}
                 <div style="border: 1px solid #eee; border-radius: 8px; overflow: hidden;">${listHtml}</div>
             </div>
         </div>
@@ -2396,6 +2418,24 @@ function openProfessionModal(itemId) {
     if (oldModal) oldModal.remove();
 
     document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+    /* Закрытие по клику на тёмный фон */
+    const modal = document.getElementById('profModal');
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) modal.remove();
+    });
+}
+
+/* Закрытие по клавише Esc */
+document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('profModal');
+    if (e.key === 'Escape' && modal) modal.remove();
+});
+
+function placesText(item) {
+    if (!item.locations || !item.locations.length) return 'Доступно в КР';
+    var cities = new Set(item.locations.map(function(l) { return l.city; }));
+    return 'Заведений: ' + item.locations.length + ' · городов: ' + cities.size;
 }
 
 /* 2. Генерация карточки профессии */
@@ -2426,10 +2466,11 @@ function createCard(item) {
         '</div>' +
         '<div class="card-body">' +
             '<h3>' + item.name + '</h3>' +
-            '<p class="univ-name">Доступно в: ' + (item.locations ? item.locations.length + ' регионах' : 'КР') + '</p>' +
+            '<p class="univ-name">' + placesText(item) + '</p>' +
             '<div class="stats">' +
                 '<div class="stat-item"><span>Срок обучения:</span><strong>' + item.time + '</strong></div>' +
-                '<div class="stat-item"><span>Мин. балл ОРТ:</span><strong>' + (item.budget > 0 ? item.budget : 'Без ОРТ') + '</strong></div>' +
+                '<div class="stat-item"><span>' + (item.type === 'college' ? 'После 11 кл. (ОРТ):' : 'Мин. балл ОРТ:') + '</span><strong>' + (getMinScore(item) ? (item.type === 'college' ? 'от ' : '') + getMinScore(item) : 'Без ОРТ') + '</strong></div>' +
+                (item.type === 'college' ? '<div class="stat-item"><span>После 9 кл.:</span><strong>Без ОРТ</strong></div>' : '') +
             '</div>' +
             '<button class="map-btn" onclick="event.stopPropagation(); openProfessionModal(' + item.id + ')">' +
                 '<i class="fas fa-map-marker-alt"></i> Выбрать город и ВУЗ' +

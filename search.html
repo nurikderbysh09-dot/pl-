@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Калькулятор ОРТ | Sapat.Kana</title>
     <meta name="description" content="Калькулятор ОРТ — подбери вузы и колледжи по своему баллу. Фильтр по сферам и типам заведений.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     
    <style>
@@ -170,23 +170,14 @@
                     <button class="tab-btn" onclick="window.filterByCategory('medicine', event)">
                         <i class="fas fa-user-md"></i> Медицина
                     </button>
-                    <button class="tab-btn" onclick="window.filterByCategory('law', event)">
-                        <i class="fas fa-balance-scale"></i> Юристы
-                    </button>
                     <button class="tab-btn" onclick="window.filterByCategory('jurisprudence', event)">
                         <i class="fas fa-gavel"></i> Юриспруденция
                     </button>
                     <button class="tab-btn" onclick="window.filterByCategory('economy', event)">
                         <i class="fas fa-wallet"></i> Экономика
                     </button>
-                    <button class="tab-btn" onclick="window.filterByCategory('management', event)">
-                        <i class="fas fa-briefcase"></i> Менеджмент
-                    </button>
                     <button class="tab-btn" onclick="window.filterByCategory('tech', event)">
                         <i class="fas fa-microchip"></i> Техника
-                    </button>
-                    <button class="tab-btn" onclick="window.filterByCategory('energy', event)">
-                        <i class="fas fa-bolt"></i> Энергетика
                     </button>
                     <button class="tab-btn" onclick="window.filterByCategory('construction', event)">
                         <i class="fas fa-hard-hat"></i> Стройка
@@ -209,17 +200,25 @@
                     <button class="tab-btn" onclick="window.filterByCategory('science', event)">
                         <i class="fas fa-flask"></i> Наука
                     </button>
+                    <button class="tab-btn" onclick="window.filterByCategory('production', event)"><i class="fas fa-industry"></i> Производство</button>
                     <button class="tab-btn" onclick="window.filterByCategory('transport', event)">
                         <i class="fas fa-truck"></i> Транспорт
                     </button>
                 </div>
 
                 <div style="margin-top: 30px; display: flex; gap: 15px; align-items: center; flex-wrap: wrap; justify-content: center;">
-                    <input type="number" id="userScore" placeholder="Твой балл ОРТ">
+                    <input type="number" id="userScore" placeholder="Твой балл ОРТ" min="0" max="245" inputmode="numeric" aria-label="Твой балл ОРТ">
                     <button class="btn-search" onclick="window.filterSchools()">Найти</button>
                 </div>
             </div>
         </div>
+
+        <div class="grade-note">
+            <p><strong>После 11 класса:</strong> для поступления в колледж нужен ОРТ. Введи свой балл в калькулятор.</p>
+            <p><strong>После 9 класса:</strong> в колледж можно поступить без ОРТ, по свидетельству об основном общем образовании. Есть ли приём после 9 класса на нужную специальность, уточняйте в колледже. Балл вводить не нужно: нажми кнопку «Колледжи» и не нажимай «Найти» с баллом.</p>
+        </div>
+
+        <p class="score-note">Калькулятор рассчитан на выпускников 11 классов. Он учитывает только балл основного теста и сравнивает его с минимумом для контракта. Это не гарантия поступления: проходной балл на грант обычно выше, а для некоторых специальностей нужны предметные тесты.</p>
 
         <div id="schoolsContainer" class="results-grid"></div>
     </main>

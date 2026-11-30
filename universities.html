@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог заведений | Sapat.Kana</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     
     <style>
@@ -113,23 +113,14 @@
                 <button class="tab-btn" onclick="window.filterByCategory('medicine', event)">
                     <i class="fas fa-user-md"></i> Медицина
                 </button>
-                <button class="tab-btn" onclick="window.filterByCategory('law', event)">
-                    <i class="fas fa-balance-scale"></i> Юристы
-                </button>
                 <button class="tab-btn" onclick="window.filterByCategory('economy', event)">
                     <i class="fas fa-wallet"></i> Экономика
-                </button>
-                <button class="tab-btn" onclick="window.filterByCategory('management', event)">
-                    <i class="fas fa-briefcase"></i> Менеджмент
                 </button>
                 <button class="tab-btn" onclick="window.filterByCategory('tech', event)">
                     <i class="fas fa-microchip"></i> Техника
                 </button>
                 <button class="tab-btn" onclick="window.filterByCategory('construction', event)">
                     <i class="fas fa-hard-hat"></i> Строительство
-                </button>
-                <button class="tab-btn" onclick="window.filterByCategory('energy', event)">
-                    <i class="fas fa-bolt"></i> Энергетика
                 </button>
                 <button class="tab-btn" onclick="window.filterByCategory('pedagogy', event)">
                     <i class="fas fa-apple-alt"></i> Учителя
@@ -152,13 +143,19 @@
                 <button class="tab-btn" onclick="window.filterByCategory('science', event)">
                     <i class="fas fa-flask"></i> Наука 
                 </button>
+                <button class="tab-btn" onclick="window.filterByCategory('production', event)"><i class="fas fa-industry"></i> Производство</button>
                 <button class="tab-btn" onclick="window.filterByCategory('transport', event)">
                     <i class="fas fa-truck"></i> Транспорт
                 </button>
             </div>
         </div>
 
-        <div id="all-list" class="results-grid"></div>
+        <div class="grade-note">
+      <p><strong>После 11 класса:</strong> для поступления в колледж нужен ОРТ.</p>
+      <p><strong>После 9 класса:</strong> в колледж можно поступить без ОРТ, по свидетельству об основном общем образовании. Есть ли приём после 9 класса на нужную специальность, уточняйте в колледже.</p>
+    </div>
+
+    <div id="all-list" class="results-grid"></div>
     </main>
 
     <footer class="site-footer">

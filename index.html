@@ -6,7 +6,7 @@
     <title>Sapat.Kana | Справочник ОРТ 2026 и подбор профессий</title>
     <meta name="description" content="Sapat.Kana — сервис для подбора вузов, колледжей и профессий в Кыргызстане. Проходные баллы ОРТ, калькулятор, каталог направлений.">
     
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="style.css">
     
@@ -85,6 +85,7 @@
         overflow: hidden;
         transition: 0.4s;
     }
+    a.prof-card { display: block; color: inherit; text-decoration: none; }
     .prof-img {
         height: 200px;
         background-size: cover;
@@ -126,28 +127,42 @@
         <h2 class="section-title">Справочник <span style="color:var(--brand-turquoise);"> ОРТ 2026</span></h2>
         
         <div class="grid-container">
-            <div class="info-card animate__animated animate__fadeInUp" onclick="toggleInfo('porog')">
+            <div class="info-card animate__animated animate__fadeInUp" role="button" tabindex="0" onclick="toggleInfo('porog')" onkeydown="if(event.key==='Enter')this.click()">
                 <i class="fas fa-fingerprint"></i>
                 <h4 style="margin:0">Пороги</h4>
             </div>
-            <div class="info-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;" onclick="toggleInfo('profiles')">
+            <div class="info-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;" role="button" tabindex="0" onclick="toggleInfo('profiles')" onkeydown="if(event.key==='Enter')this.click()">
                 <i class="fas fa-atom"></i>
                 <h4 style="margin:0">Профили</h4>
             </div>
-            <div class="info-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;" onclick="toggleInfo('benefits')">
+            <div class="info-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;" role="button" tabindex="0" onclick="toggleInfo('benefits')" onkeydown="if(event.key==='Enter')this.click()">
                 <i class="fas fa-file-invoice"></i>
                 <h4 style="margin:0">Льготы</h4>
             </div>
-            <div class="info-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;" onclick="toggleInfo('dates')">
+            <div class="info-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;" role="button" tabindex="0" onclick="toggleInfo('dates')" onkeydown="if(event.key==='Enter')this.click()">
                 <i class="fas fa-clock"></i>
                 <h4 style="margin:0">Даты</h4>
             </div>
         </div>
 
         <div id="porog" class="answer-box">
-            <h2 style="color: var(--brand-turquoise);">Пороговые баллы</h2>
-            <p><strong>Основной тест:</strong> 110 баллов — для грантового (бюджетного) обучения, 105 баллов — для контрактного обучения.</p>
-            <p><strong>Профильные предметные тесты:</strong> пороговый балл составляет 60 баллов (химия, биология, физика, математика, история, английский язык).</p>
+            <h2 style="color: var(--brand-turquoise);">Пороговые баллы (приём 2026)</h2>
+            <p><strong>Основной тест, вузы:</strong></p>
+            <div class="table-wrap">
+                <table class="score-table">
+                    <thead><tr><th>Направление</th><th>Грант</th><th>Контракт</th></tr></thead>
+                    <tbody>
+                        <tr><td>Общий порог</td><td>110</td><td>110</td></tr>
+                        <tr><td>Медицина (здравоохранение)</td><td>120</td><td>110</td></tr>
+                        <tr><td>Педагогика</td><td>130</td><td>115</td></tr>
+                        <tr><td>Сельское хозяйство</td><td>100</td><td>100</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>Предметные тесты:</strong> минимум 60 баллов.</p>
+            <p><strong>После 9 класса:</strong> в колледж можно поступить без ОРТ, по свидетельству об основном общем образовании. Есть ли приём после 9 класса на нужную специальность, уточняйте в колледже.</p>
+            <p><strong>После 11 класса:</strong> для поступления в колледж нужен ОРТ. Пороги: для большинства специальностей 90 баллов; медицина и педагогика: 95 на грант, 90 на контракт; сельское хозяйство: 80.</p>
+            <p>Пороги на 2027 год уточняйте после их официального утверждения. 26 ноября 2026 года на общественное обсуждение вынесли проект об отмене обязательного ОРТ для колледжей после 11 класса. Это пока только проект: следите за новостями.</p>
         </div>
         <div id="profiles" class="answer-box">
             <h2 style="color: var(--brand-turquoise);">Профильные предметы</h2>
@@ -155,34 +170,35 @@
         </div>
         <div id="benefits" class="answer-box">
             <h2 style="color: var(--brand-turquoise);">Льготы</h2>
-            <p>Квоты и льготы предоставляются абитуриентам с инвалидностью, сиротам, а также абитуриентам из высокогорных и отдалённых районов. Для них выделяются отдельные бюджетные места, и конкурс проходит внутри соответствующей категории.</p>
+            <p>Для абитуриентов с инвалидностью I и II групп, инвалидностью с детства, детей-сирот и детей, оставшихся без попечения родителей, действуют отдельные пороги. В вузах это 90 баллов на грант и контракт, кроме медицинских и фармацевтических специальностей.</p>
+            <p>О квотах для других категорий (например, для жителей высокогорных и отдалённых районов) уточняйте в приёмной комиссии.</p>
         </div>
         <div id="dates" class="answer-box">
-            <h2 style="color: var(--brand-turquoise);">Даты ОРТ 2026</h2>
-            <p><strong>Онлайн-регистрация:</strong> март — апрель.</p>
-            <p><strong>Основной этап проведения ОРТ:</strong> май.</p>
-            <p><strong>Поздняя регистрация:</strong> накануне каждого этапа тестирования в тестовых центрах.</p>
+            <h2 style="color: var(--brand-turquoise);">Даты ОРТ</h2>
+            <p><strong>Основной ОРТ 2026 уже прошёл:</strong> тестирование было 16–23 мая 2026 года, регистрация была открыта до 2 апреля.</p>
+            <p><strong>Зимний приём (только контракт):</strong> регистрация шла 14–29 октября, тестирование было предварительно назначено на 20–22 ноября 2026 года.</p>
+            <p><strong>ОРТ 2027:</strong> следите за объявлениями ЦООМО на сайте <a href="https://testing.kg" target="_blank" rel="noopener" style="color: var(--brand-turquoise);">testing.kg</a>.</p>
         </div>
 
         <h2 class="section-title">Каталог <span style="color:var(--brand-turquoise);">Профессии</span></h2>
         
         <div class="grid-container" style="margin-bottom: 80px;">
-            <div class="prof-card animate__animated animate__fadeIn">
+            <a href="professions.html?sphere=medicine" class="prof-card animate__animated animate__fadeIn">
                 <div class="prof-img" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500');"></div>
                 <div style="padding:20px; text-align:center;"><h4>Медицина и Хирургия</h4></div>
-            </div>
-            <div class="prof-card animate__animated animate__fadeIn" style="animation-delay: 0.1s;">
+            </a>
+            <a href="professions.html?sphere=it" class="prof-card animate__animated animate__fadeIn" style="animation-delay: 0.1s;">
                 <div class="prof-img" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500');"></div>
                 <div style="padding:20px; text-align:center;"><h4>IT & AI</h4></div>
-            </div>
-            <div class="prof-card animate__animated animate__fadeIn" style="animation-delay: 0.2s;">
+            </a>
+            <a href="professions.html?sphere=jurisprudence" class="prof-card animate__animated animate__fadeIn" style="animation-delay: 0.2s;">
                 <div class="prof-img" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=500');"></div>
                 <div style="padding:20px; text-align:center;"><h4>Юриспруденция</h4></div>
-            </div>
-            <div class="prof-card animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
+            </a>
+            <a href="professions.html?sphere=economy" class="prof-card animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
                 <div class="prof-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500');"></div>
                 <div style="padding:20px; text-align:center;"><h4>Экономика</h4></div>
-            </div>
+            </a>
         </div>
 
     </main>
@@ -205,15 +221,15 @@
                     <div class="footer-faq-list">
                         <details class="footer-faq-item">
                             <summary>Какой минимальный балл ОРТ?</summary>
-                            <p>Минимальный порог основного теста составляет 110 баллов для бюджета и 105 баллов для контракта, но у отдельных вузов и факультетов проходные баллы выше.</p>
+                            <p>В 2026 году общий порог для вузов был 110 баллов. Для медицины, педагогики и сельского хозяйства пороги отличаются: смотри раздел «Пороги». Проходные баллы в конкретных вузах могут быть выше.</p>
                         </details>
                         <details class="footer-faq-item">
                             <summary>Куда поступить с моим баллом?</summary>
-                            <p>Открой Калькулятор ОРТ и введи балл — увидишь подходящие направления.</p>
+                            <p>После 11 класса открой Калькулятор ОРТ и введи балл: увидишь подходящие вузы, колледжи и лицеи из каталога. После 9 класса в колледж можно поступить без ОРТ.</p>
                         </details>
                         <details class="footer-faq-item">
                             <summary>Где смотреть дедлайны?</summary>
-                            <p>Проверяй раздел ОРТ 2026 и обязательно уточняй даты в приемной комиссии.</p>
+                            <p>Проверяй раздел «Даты», сайт testing.kg и обязательно уточняй даты в приемной комиссии.</p>
                         </details>
                     </div>
                 </div>
